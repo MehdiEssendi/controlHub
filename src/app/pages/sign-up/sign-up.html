@@ -1,0 +1,32 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="control">
+        <label>email</label>
+        <input pInputText type="email"formControlName="email" />
+    </div>
+    
+    @if(emailIsInvalid){
+        <p>Please enter a valid email</p>
+    }
+    <div formGroupName="passwords">
+        <div class="control">
+            <label>Password</label>
+            <input pInputText type="password" formControlName="password" />
+        </div>
+        
+        <div class="control">
+            <label>Confirm Password</label>
+            <input pInputText type="password" formControlName="confirmPassword" />
+        </div>
+    </div>
+    @if (passwordsDoNotMatch) {
+        <p>Passwords do not match</p>
+    }
+    <p-button type="submit" [disabled]="form.invalid">
+        Sign up
+    </p-button>
+    Already have an account?
+    <p-button
+        label="Login"
+        (onClick)="goToLogin()">
+    </p-button>
+</form>
